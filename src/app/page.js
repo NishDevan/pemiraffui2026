@@ -4,10 +4,8 @@ import { Link2 } from 'lucide-react';
 
 export default function Home() {
   const regulations = [
-    { title: 'Peraturan Pemilihan Raya IKM FF UI 2026', href: '#' },
-    { title: 'Petunjuk Teknis Tata Cara Pemungutan Suara', href: '#' },
-    { title: 'Ketetapan BPM FF UI Terkait Pemira', href: '#' },
-    { title: 'Panduan dan Kode Etik Kampanye Paslon', href: '#' },
+    { title: 'Peraturan Pemira dan Surat Keputusan Pemira IKM FF UI 2026', href: 'https://bit.ly/PeraturanPanitiandanSuratKeputusanPEMIRAIKMFFUI2026' },
+    { title: 'UU BPM tentang Pemira', href: 'https://drive.google.com/file/d/1TGqdKMtujhXRBbgN84NaFMmXA1LsbpC3/view?usp=drivesdk' },
   ];
 
   return (
