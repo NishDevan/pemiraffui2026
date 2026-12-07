@@ -2,10 +2,10 @@ import { NextResponse } from 'next/server';
 import { db } from '@/prisma/db';
 
 export async function GET(request) {
-    try {
-        const { searchParams } = new URL(request.url);
-        const adminKey = searchParams.get('secret');
+    const { searchParams } = new URL(request.url);
+    const adminKey = searchParams.get('secret');
 
+    try {
         // Check if the votes can be shown
         const isPublicView = process.env.SHOW_RESULTS === 'true';
         const isAdmin = adminKey && adminKey === process.env.ADMIN_SECRET;
