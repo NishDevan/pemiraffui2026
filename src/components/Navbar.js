@@ -166,21 +166,21 @@ export default function Navbar() {
                 <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#2D6A75] text-white items-center justify-center font-bold text-xs sm:text-sm uppercase font-cinzel flex-shrink-0 shadow-inner">
                   {user.name ? user.name[0] : 'U'}
                 </div>
-                <Link
+                <a
                   href="/api/auth/logout"
                   title="Logout"
                   className="text-stone-400 hover:text-rose-600 transition-colors p-0.5 sm:p-1"
                 >
                   <X size={14} />
-                </Link>
+                </a>
               </div>
             ) : (
-              <Link
+              <a
                 href="/api/auth/login"
                 className="bg-[#E78F81] hover:bg-[#d87c6e] text-white font-bold text-[11px] sm:text-sm lg:text-base px-3.5 py-1.5 sm:px-6 sm:py-2.5 rounded-full shadow-md transition-all hover:scale-105 whitespace-nowrap"
               >
                 Login SSO
-              </Link>
+              </a>
             )}
 
             {/* Tombol Hamburger Khusus Layar HP & Tablet Portrait (< 1024px) */}
