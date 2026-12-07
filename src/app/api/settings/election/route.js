@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { verifySessionToken } from '@/lib/auth';
+import { isAdminNpm, verifySessionToken } from '@/lib/auth';
 import { db } from '@/prisma/db';
 
 // GET status open/close & schedule of the election page
@@ -32,8 +32,7 @@ export async function POST(request) {
         }
 
         const payload = await verifySessionToken(token);
-        const adminNpms = (process.env.ADMIN_NPM || '').split(',').map((npm) => npm.trim());
-        const isAdmin = adminNpms.includes(String(payload?.npm));
+        const isAdmin = isAdminNpm(String(payload?.npm || ''));
 
         if (!isAdmin) {
             return NextResponse.json({ error: 'Hanya panitia yang dapat mengubah pengaturan.' }, { status: 403 });

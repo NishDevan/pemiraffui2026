@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
-
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'pemira-ikm-ff-ui-super-secret-key-vote-secure-2026'
-);
+import { getSecretKey } from '@/lib/auth';
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
@@ -18,8 +15,9 @@ export async function middleware(request) {
   }
 
   // Verify the JWT token
+  const secretKey = getSecretKey();
   try {
-    await jwtVerify(token, SECRET_KEY);
+    await jwtVerify(token, secretKey);
     
     // If the token is valid, allow the request to proceed
     return NextResponse.next();

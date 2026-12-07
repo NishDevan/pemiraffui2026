@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { verifySessionToken } from '@/lib/auth';
+import { isAdminNpm, verifySessionToken } from '@/lib/auth';
 import { db } from '@/prisma/db';
 
 export async function GET(request) {
@@ -28,8 +28,7 @@ export async function GET(request) {
     }
 
     // Check if this user is an admin
-    const adminNpm = (process.env.ADMIN_NPM || '').split(',').map((npm) => npm.trim());
-    const isAdmin = adminNpm.includes(String(payload.npm));
+    const isAdmin = isAdminNpm(String(payload.npm || ''));
 
     // Fetch status of the voter
     const voter = await db.orm.public.Dpt.where({ npm: payload.npm }).first();

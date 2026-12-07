@@ -1,14 +1,10 @@
 import { NextResponse } from 'next/server';
+import { hasAdminSecret } from '@/lib/auth';
 import { db } from '@/prisma/db';
 
 // Helper function to verify admin key
 function verifyAdmin(request) {
-  const secretHeader = request.headers.get('x-admin-key');
-  const { searchParams } = new URL(request.url);
-  const secretQuery = searchParams.get('secret');
-
-  const expectedSecret = process.env.ADMIN_SECRET;
-  return (secretHeader && secretHeader === expectedSecret) || (secretQuery && secretQuery === expectedSecret);
+  return hasAdminSecret(request, 'x-admin-key');
 }
 
 export async function GET(request) {

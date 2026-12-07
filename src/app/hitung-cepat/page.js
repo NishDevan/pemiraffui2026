@@ -7,14 +7,22 @@ export default function HitungCepatPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [accessDenied, setAccessDenied] = useState(false);
 
   // Fungsi memuat data jumlah suara masuk dari endpoint /api/results
   async function fetchResults() {
     try {
       setRefreshing(true);
       const res = await fetch('/api/results');
+      if (res.status === 401 || res.status === 403) {
+        setAccessDenied(true);
+        setData(null);
+        return;
+      }
+
       const json = await res.json();
       if (json.success) {
+        setAccessDenied(false);
         setData(json);
       }
     } catch (err) {
@@ -26,11 +34,14 @@ export default function HitungCepatPage() {
   }
 
   useEffect(() => {
-    fetchResults();
+    const initialFetch = setTimeout(fetchResults, 0);
 
     // Auto-refresh setiap 20 detik agar angka tally selalu terkini
     const interval = setInterval(fetchResults, 20000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialFetch);
+      clearInterval(interval);
+    };
   }, []);
 
   const totalVoted = data?.turnout?.totalVoted || 0;
@@ -49,15 +60,20 @@ export default function HitungCepatPage() {
           </p>
         </div>
 
-        {/* Tombol Refresh Data */}
-        <button
-          onClick={fetchResults}
-          disabled={refreshing}
-          className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-lato px-5 py-2.5 rounded-full transition-all border border-white/20 hover:scale-105"
-        >
-          <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
-          {refreshing ? 'Memperbarui...' : 'Perbarui Data Suara'}
-        </button>
+        {accessDenied ? (
+          <p className="font-lato text-sm text-amber-100">
+            Data hasil dan partisipasi hanya dapat dilihat oleh admin.
+          </p>
+        ) : (
+          <button
+            onClick={fetchResults}
+            disabled={refreshing}
+            className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-lato px-5 py-2.5 rounded-full transition-all border border-white/20 hover:scale-105"
+          >
+            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
+            {refreshing ? 'Memperbarui...' : 'Perbarui Data Suara'}
+          </button>
+        )}
       </section>
 
       {/* 2. TALLY COUNTER SUARA MASUK */}
@@ -69,6 +85,11 @@ export default function HitungCepatPage() {
         </div>
 
         {/* LINGKARAN TALLY COUNTER */}
+        {accessDenied ? (
+          <p className="font-lato text-sm text-stone-200">
+            Silakan login menggunakan akun admin untuk melihat hitung cepat.
+          </p>
+        ) : (
         <div className="relative flex items-center justify-center p-4">
           <div className="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full bg-[#185343] border-4 border-[#277561] flex items-center justify-center shadow-2xl p-5 sm:p-6 transition-all duration-500">
             {/* Bagian Tengah Counter */}
@@ -82,6 +103,7 @@ export default function HitungCepatPage() {
             </div>
           </div>
         </div>
+        )}
       </section>
     </div>
   );
