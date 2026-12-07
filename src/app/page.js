@@ -6,6 +6,7 @@ export default function Home() {
   const regulations = [
     { title: 'Peraturan Pemira dan Surat Keputusan Pemira IKM FF UI 2026', href: 'https://bit.ly/PeraturanPanitiandanSuratKeputusanPEMIRAIKMFFUI2026' },
     { title: 'UU BPM tentang Pemira', href: 'https://drive.google.com/file/d/1TGqdKMtujhXRBbgN84NaFMmXA1LsbpC3/view?usp=drivesdk' },
+    { title: 'Tata Cara e-Voting Pemira IKM FF UI 2026', href: 'https://drive.google.com/drive/folders/1awGddkpxwh5zs4BK2Nf-Tb7c7UvFSB-p?usp=sharing' },
   ];
 
   return (
