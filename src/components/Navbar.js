@@ -77,24 +77,26 @@ export default function Navbar() {
     { name: 'Hitung Cepat', href: '/hitung-cepat' },
   ];
 
-  return (
+    return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-        isScrolled ? 'pt-2 md:pt-4 px-3 sm:px-6 md:px-10' : 'pt-0 px-0'
+        isScrolled ? 'pt-3 lg:pt-4 px-3 sm:px-6 lg:px-10' : 'pt-0 px-0'
       }`}
     >
       <div
         className={`transition-all duration-300 mx-auto flex flex-col ${
           isScrolled
-            ? 'max-w-7xl bg-[#FBF8EE]/95 backdrop-blur-md rounded-2xl md:rounded-full py-2.5 sm:py-3.5 px-4 sm:px-6 md:px-10 shadow-2xl border border-stone-200/90 ring-1 ring-black/5'
-            : 'w-full bg-[#FBF8EE] border-b border-stone-200/80 py-3.5 sm:py-4 md:py-5 px-4 sm:px-6 md:px-10 shadow-sm'
+            ? `max-w-7xl bg-[#FBF8EE]/95 backdrop-blur-md ${
+                mobileMenuOpen ? 'rounded-2xl' : 'rounded-full'
+              } py-2 sm:py-3 lg:py-3.5 px-4 sm:px-6 lg:px-8 shadow-2xl border border-stone-200/90 ring-1 ring-black/5`
+            : 'w-full bg-[#FBF8EE] border-b border-stone-200/80 py-3 sm:py-4 lg:py-5 px-4 sm:px-6 lg:px-10 shadow-sm'
         }`}
       >
         {/* BARIS UTAMA NAVBAR */}
-        <div className="flex items-center justify-between w-full gap-3">
+        <div className="flex items-center justify-between w-full gap-2 sm:gap-4">
           {/* 1. Logo Kiri */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 relative flex-shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 relative flex-shrink-0">
               <Image
                 src="/logo_pemira.png"
                 alt="Logo Pemira IKM FF UI"
@@ -104,19 +106,19 @@ export default function Navbar() {
               />
             </div>
             <div className="leading-tight">
-              <span className="block font-cinzel font-bold text-slate-800 text-xs sm:text-sm md:text-base tracking-wider uppercase">
+              <span className="block font-cinzel font-bold text-slate-800 text-[10px] sm:text-sm lg:text-base tracking-wider uppercase whitespace-nowrap">
                 Pemilihan Raya
               </span>
-              <span className="block font-cinzel text-emerald-900 text-[10px] sm:text-xs md:text-sm font-semibold tracking-widest">
+              <span className="block font-cinzel text-emerald-900 text-[8px] sm:text-xs lg:text-sm font-semibold tracking-widest whitespace-nowrap">
                 IKM FF UI 2026
               </span>
             </div>
           </Link>
 
-          {/* 2. Menu Navigasi Desktop dengan Efek Sliding Kapsul yang Lebih Besar */}
+          {/* 2. Menu Navigasi Desktop (>= 1024px) dengan Efek Sliding Kapsul */}
           <nav
             ref={navContainerRef}
-            className="hidden md:flex relative items-center bg-[#8B9DA3]/70 backdrop-blur-sm p-1.5 rounded-full shadow-inner border border-white/25 text-sm md:text-base font-lato"
+            className="hidden lg:flex relative items-center bg-[#8B9DA3]/70 backdrop-blur-sm p-1.5 rounded-full shadow-inner border border-white/25 text-sm xl:text-base font-lato"
           >
             {/* Indikator Sliding Pill */}
             <div
@@ -135,7 +137,7 @@ export default function Navbar() {
                   key={item.href}
                   ref={(el) => (itemRefs.current[item.href] = el)}
                   href={item.href}
-                  className={`relative z-10 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold transition-colors duration-200 ${
+                  className={`relative z-10 px-5 xl:px-6 py-2 xl:py-2.5 rounded-full font-semibold whitespace-nowrap transition-colors duration-200 ${
                     isActive
                       ? 'text-white'
                       : 'text-slate-800 hover:text-white/90'
@@ -147,61 +149,61 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* 3. Sisi Kanan: Profil SSO + Tombol Hamburger Mobile */}
+          {/* 3. Sisi Kanan: Profil SSO + Tombol Hamburger Mobile & Tablet */}
           <div className="flex items-center gap-2 sm:gap-3 font-lato flex-shrink-0">
             {loading ? (
-              <div className="w-20 sm:w-28 h-9 bg-stone-200/80 rounded-full animate-pulse"></div>
+              <div className="w-20 sm:w-28 h-8 sm:h-9 bg-stone-200/80 rounded-full animate-pulse"></div>
             ) : user ? (
-              <div className="flex items-center gap-2 bg-white/80 border border-stone-300 px-3 sm:px-3.5 py-1.5 rounded-full shadow-sm">
-                <div className="text-right leading-none max-w-[90px] sm:max-w-none">
-                  <span className="block font-mono text-[10px] sm:text-xs font-bold text-slate-800 truncate">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-white/85 border border-stone-300 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full shadow-sm">
+                <div className="text-right leading-none">
+                  <span className="block font-mono text-[10px] sm:text-xs font-bold text-slate-800">
                     {user.npm}
                   </span>
-                  <span className="inline-block text-[8px] sm:text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded-full mt-0.5">
+                  <span className="inline-block text-[8px] sm:text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded-full mt-0.5 whitespace-nowrap">
                     DPT Valid
                   </span>
                 </div>
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#2D6A75] text-white flex items-center justify-center font-bold text-xs sm:text-sm uppercase font-cinzel flex-shrink-0 shadow-inner">
+                <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#2D6A75] text-white items-center justify-center font-bold text-xs sm:text-sm uppercase font-cinzel flex-shrink-0 shadow-inner">
                   {user.name ? user.name[0] : 'U'}
                 </div>
                 <Link
                   href="/api/auth/logout"
                   title="Logout"
-                  className="text-stone-400 hover:text-rose-600 transition-colors p-1"
+                  className="text-stone-400 hover:text-rose-600 transition-colors p-0.5 sm:p-1"
                 >
-                  <X size={15} />
+                  <X size={14} />
                 </Link>
               </div>
             ) : (
               <Link
                 href="/api/auth/login"
-                className="bg-[#E78F81] hover:bg-[#d87c6e] text-white font-bold text-xs sm:text-sm md:text-base px-4 py-2 sm:px-6 sm:py-2.5 rounded-full shadow-md transition-all hover:scale-105"
+                className="bg-[#E78F81] hover:bg-[#d87c6e] text-white font-bold text-[11px] sm:text-sm lg:text-base px-3.5 py-1.5 sm:px-6 sm:py-2.5 rounded-full shadow-md transition-all hover:scale-105 whitespace-nowrap"
               >
                 Login SSO
               </Link>
             )}
 
-            {/* Tombol Hamburger Khusus Layar HP */}
+            {/* Tombol Hamburger Khusus Layar HP & Tablet Portrait (< 1024px) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-stone-200/80 hover:bg-stone-300 text-slate-800 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full bg-stone-200/80 hover:bg-stone-300 text-slate-800 transition-colors"
               aria-label="Buka Menu"
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
-        {/* DRAWER MENU DROPDOWN MOBILE */}
+        {/* DRAWER MENU DROPDOWN MOBILE & TABLET */}
         {mobileMenuOpen && (
-          <div className="md:hidden flex flex-col gap-2 pt-4 mt-3 border-t border-stone-200/70 font-lato animate-fadeIn">
+          <div className="lg:hidden flex flex-col gap-1.5 pt-3 mt-2.5 border-t border-stone-200/70 font-lato animate-fadeIn">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-5 py-3 rounded-2xl text-sm font-semibold transition-all ${
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                     isActive
                       ? 'bg-[#2D6A75] text-white shadow-sm font-bold'
                       : 'text-slate-700 hover:bg-stone-100'

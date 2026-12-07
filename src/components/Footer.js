@@ -3,11 +3,11 @@ import { MapPin, Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#FBF8EE] border-t border-stone-200/70 py-6 px-4 md:px-8 text-slate-700 text-xs mt-auto font-lato">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="w-full bg-[#FBF8EE] border-t border-stone-200/80 py-8 md:py-10 px-5 sm:px-8 md:px-12 text-slate-700 mt-auto font-lato">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
         {/* Brand Kiri */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 relative flex-shrink-0">
+        <div className="flex items-center gap-3.5 sm:gap-4">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 relative flex-shrink-0">
             <Image
               src="/logo_pemira.png"
               alt="Logo Pemira IKM FF UI"
@@ -16,32 +16,32 @@ export default function Footer() {
             />
           </div>
           <div>
-            <h4 className="font-cinzel font-bold text-slate-800 text-sm tracking-wider uppercase">
+            <h4 className="font-cinzel font-bold text-slate-800 text-base sm:text-lg md:text-xl tracking-wider uppercase">
               Pemilihan Raya
             </h4>
-            <p className="font-cinzel text-emerald-900 text-xs font-semibold tracking-widest">
+            <p className="font-cinzel text-emerald-900 text-xs sm:text-sm md:text-base font-semibold tracking-widest">
               IKM FF UI 2026
             </p>
           </div>
         </div>
 
         {/* Informasi Kontak & Lokasi Kanan */}
-        <div className="flex flex-col gap-1.5 text-slate-600 text-[11px] md:text-xs">
-          <div className="flex items-center gap-2">
-            <MapPin size={14} className="text-emerald-800 flex-shrink-0" />
+        <div className="flex flex-col gap-2.5 text-slate-600 text-xs sm:text-sm md:text-base">
+          <div className="flex items-start sm:items-center gap-2.5">
+            <MapPin size={18} className="text-emerald-800 flex-shrink-0 mt-0.5 sm:mt-0" />
             <span>Ruang BPM FF UI, Gedung C, Lt. 4, Rumpun Ilmu Kesehatan, Universitas Indonesia</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Mail size={14} className="text-emerald-800 flex-shrink-0" />
+          <div className="flex items-center gap-2.5">
+            <Mail size={18} className="text-emerald-800 flex-shrink-0" />
             <a href="mailto:pemilihanrayaffui@gmail.com" className="hover:underline">
               pemilihanrayaffui@gmail.com
             </a>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {/* SVG Instagram Vektor Asli */}
             <svg
-              width="14"
-              height="14"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="font-bold max-w-7xl mx-auto text-center border-t border-stone-200/60 mt-4 pt-3 text-[12px] text-stone-500 font-cinzel">
+      <div className="font-bold max-w-7xl mx-auto text-center border-t border-stone-200/70 mt-6 pt-4 text-xs sm:text-sm text-stone-500 font-cinzel tracking-wider">
         © 2026 Pemilihan Raya IKM FF UI.
       </div>
     </footer>

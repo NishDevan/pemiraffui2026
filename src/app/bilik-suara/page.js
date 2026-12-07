@@ -108,8 +108,22 @@ export default function BilikSuaraPage() {
     return () => document.removeEventListener('click', handleLinkClick, { capture: true });
   }, [selectedBem, selectedBpm]);
 
-  const bemCandidates = candidates.filter((c) => c.category === 'KETUA_BEM');
-  const bpmCandidates = candidates.filter((c) => c.category === 'BPM');
+    const bemCandidates = candidates.filter(
+      (c) => c.category === 'KETUA_BEM' && !c.candidateName.toLowerCase().includes('kotak kosong')
+    );
+    const bpmCandidates = candidates.filter(
+      (c) => c.category === 'BPM' && !c.candidateName.toLowerCase().includes('kotak kosong')
+    );
+
+    const chosenBemCandidate =
+    selectedBem === 'KOTAK_KOSONG'
+      ? { isKotakKosong: true, candidateName: 'Kotak Kosong', orderNumber: '-' }
+      : bemCandidates.find((c) => c.id === selectedBem);
+
+    const chosenBpmCandidate =
+    selectedBpm === 'KOTAK_KOSONG'
+      ? { isKotakKosong: true, candidateName: 'Kotak Kosong', orderNumber: '-' }
+      : bpmCandidates.find((c) => c.id === selectedBpm);
 
   // 5. Fungsi Admin: Simpan Status & Jam Bilik Suara
   async function handleSaveAdminSettings(newStatus) {
@@ -143,12 +157,22 @@ export default function BilikSuaraPage() {
     setSubmitting(true);
     try {
       // Cari ID paslon kotak kosong BPM jika memilih kotak kosong
-      let bpmId = selectedBpm;
-      if (selectedBpm === 'KOTAK_KOSONG') {
-        const kotakKosongCandidate = bpmCandidates.find((c) =>
+      let bemId = selectedBem;
+      if (selectedBem === 'KOTAK_KOSONG') {
+        const kotakKosongBem = candidates.find((c) =>
+          c.category === 'KETUA_BEM' &&
           c.candidateName.toLowerCase().includes('kotak kosong')
         );
-        bpmId = kotakKosongCandidate ? kotakKosongCandidate.id : selectedBpm;
+        bemId = kotakKosongBem ? kotakKosongBem.id : selectedBem;
+      }
+
+      let bpmId = selectedBpm;
+      if (selectedBpm === 'KOTAK_KOSONG') {
+        const kotakKosongBpm = candidates.find((c) =>
+          c.category === 'BPM' &&
+          c.candidateName.toLowerCase().includes('kotak kosong')
+        );
+        bpmId = kotakKosongBpm ? kotakKosongBpm.id : selectedBpm;
       }
 
       const res = await fetch('/api/vote', {
@@ -156,7 +180,7 @@ export default function BilikSuaraPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           votes: [
-            { candidateId: selectedBem, category: 'KETUA_BEM' },
+            { candidateId: bemId, category: 'KETUA_BEM' },
             { candidateId: bpmId, category: 'BPM' },
           ],
         }),
@@ -410,8 +434,16 @@ export default function BilikSuaraPage() {
                       <Image src="/maskot_pemira.png" alt="Siluet" width={180} height={180} className="object-contain" />
                     </div>
 
-                    <div className="w-full h-full rounded-full bg-[#204238]/90 relative z-10 flex items-center justify-center text-stone-200">
+                    <div className="w-full h-full rounded-full bg-[#204238]/90 relative z-10 flex items-center justify-center text-stone-200 overflow-hidden">
                       <span className="text-5xl sm:text-6xl drop-shadow-md">👤</span>
+                      <img
+                        src="/calon_bem.png"
+                        alt={cand.candidateName}
+                        className="absolute inset-0 w-full h-full object-cover object-top"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     </div>
                   </div>
 
@@ -426,6 +458,36 @@ export default function BilikSuaraPage() {
                 </div>
               );
             })}
+
+            {/* Kotak Kosong */}
+            <div
+              onClick={() => setSelectedBem('KOTAK_KOSONG')}
+              className={`flex flex-col items-center gap-4 cursor-pointer group transition-all duration-300 p-2 sm:p-4 rounded-3xl ${
+                selectedBem === 'KOTAK_KOSONG' ? 'scale-105' : 'hover:-translate-y-2'
+              }`}
+            >
+              <div
+                className={`w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full p-3 sm:p-3.5 flex items-center justify-center transition-all duration-300 shadow-2xl relative overflow-hidden ${
+                  selectedBem === 'KOTAK_KOSONG'
+                    ? 'bg-[#E78F81] border-4 border-white shadow-[0_0_45px_rgba(231,143,129,0.85)]'
+                    : 'bg-[#185343] border-4 border-[#277561] group-hover:border-white/60'
+                }`}
+              >
+                <div className="absolute inset-0 flex items-center justify-center opacity-25 pointer-events-none">
+                  <Image src="/maskot_pemira.png" alt="Siluet" width={180} height={180} className="object-contain" />
+                </div>
+
+                <div className="w-full h-full rounded-full bg-[#185343] relative z-10 flex items-center justify-center">
+                  <span className="font-cinzel font-bold text-2xl sm:text-3xl md:text-4xl text-white -rotate-12 tracking-widest text-center leading-tight drop-shadow-lg">KOTAK <br /> KOSONG</span>
+                </div>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <span className="font-baskerville text-xl sm:text-2xl md:text-3xl font-bold text-white">
+                  Kotak Kosong
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Tombol Aksi Bawah */}
@@ -484,8 +546,16 @@ export default function BilikSuaraPage() {
                       <Image src="/maskot_pemira.png" alt="Siluet" width={180} height={180} className="object-contain" />
                     </div>
 
-                    <div className="w-full h-full rounded-full bg-[#204238]/90 relative z-10 flex items-center justify-center text-stone-200">
+                    <div className="w-full h-full rounded-full bg-[#204238]/90 relative z-10 flex items-center justify-center text-stone-200 overflow-hidden">
                       <span className="text-5xl sm:text-6xl drop-shadow-md">👤</span>
+                      <img
+                        src="/calon_bpm.png"
+                        alt={cand.candidateName}
+                        className="absolute inset-0 w-full h-full object-cover object-top"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     </div>
                   </div>
 
@@ -544,16 +614,171 @@ export default function BilikSuaraPage() {
             </button>
             <button
               disabled={!selectedBpm}
-              onClick={() => setShowConfirmModal(true)}
+              onClick={() => setStep(3)}
               className={`w-full sm:w-auto flex items-center justify-center gap-3 px-8 sm:px-10 py-3.5 rounded-2xl shadow-2xl transition-all border border-stone-200 ${
                 selectedBpm
                   ? 'bg-[#FBF8EE] text-slate-800 hover:bg-white hover:scale-105 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
                   : 'bg-stone-300/40 text-stone-400 cursor-not-allowed border-transparent'
               }`}
             >
+              <span className="font-baskerville italic text-base sm:text-lg md:text-xl font-bold text-slate-900">
+                Tinjau Pilihan
+              </span>
+              <ArrowRight size={20} className="text-[#2D6A75]" />
+            </button>
+          </div>
+        </section>
+      )}
+
+            {/* ============================================================ */}
+      {/* STEP 3: HALAMAN RINGKASAN & KONFIRMASI PILIHAN SEBELUM SUBMIT */}
+      {/* ============================================================ */}
+      {step === 3 && (
+        <section className="flex flex-col items-center text-center gap-8 w-full animate-fadeIn">
+          {/* Baris Atas: Tombol Back & Judul */}
+          <div className="w-full flex flex-col sm:flex-row items-center justify-center relative gap-4">
+            <button
+              onClick={() => setStep(2)}
+              className="sm:absolute sm:left-0 flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-lato text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:scale-105"
+            >
+              <ArrowLeft size={16} /> Kembali
+            </button>
+
+            <h1 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider text-white drop-shadow-md">
+              KONFIRMASI <span className="text-[#E78F81]">PILIHAN</span>
+            </h1>
+          </div>
+
+          <p className="font-lato text-xs sm:text-sm md:text-base text-stone-200 max-w-xl -mt-3">
+            Periksa kembali pilihan Anda untuk kedua lembaga di bawah ini sebelum menekan tombol <strong>Submit Suara</strong>.
+          </p>
+
+          {/* 2 Kartu Ringkasan Pilihan (Berdampingan di Desktop, Bertumpuk di Mobile) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 w-full max-w-3xl">
+            {/* KARTU 1: PILIHAN BEM FF UI */}
+            <div className="bg-[#18353A]/90 border-2 border-[#277561] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-5">
+              <span className="font-cinzel text-sm sm:text-base font-bold tracking-widest uppercase text-amber-200">
+                Calon Ketua BEM FF UI
+              </span>
+
+              {chosenBemCandidate?.isKotakKosong ? (
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2.5 bg-[#185343] border-4 border-[#E78F81] shadow-xl relative overflow-hidden flex items-center justify-center">
+                  <div className="w-full h-full rounded-full bg-[#185343] flex items-center justify-center">
+                    <span className="font-cinzel font-bold text-xl sm:text-2xl text-white -rotate-12 tracking-widest text-center leading-tight">
+                      KOTAK <br /> KOSONG
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2.5 bg-[#185343] border-4 border-[#E78F81] shadow-xl relative overflow-hidden flex items-center justify-center">
+                  <div className="w-full h-full rounded-full bg-[#204238] relative overflow-hidden flex items-center justify-center">
+                    <span className="text-4xl">👤</span>
+                    <img
+                      src="/calon_bem.png"
+                      alt={chosenBemCandidate?.candidateName || 'Calon BEM'}
+                      className="absolute inset-0 w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="w-full border-t border-white/15 pt-4 flex flex-col gap-1.5 text-left font-lato text-xs sm:text-sm">
+                <div className="flex justify-between gap-2">
+                  <span className="text-stone-400">No. Urut</span>
+                  <span className="font-bold text-white">
+                    {chosenBemCandidate?.orderNumber}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-stone-400">Nama</span>
+                  <span className="font-bold text-white text-right">
+                    {chosenBemCandidate?.candidateName}
+                  </span>
+                </div>
+                {!chosenBemCandidate?.isKotakKosong && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-stone-400">Keterangan</span>
+                    <span className="font-semibold text-emerald-300 text-right">
+                      IKM FF UI 2024
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* KARTU 2: PILIHAN BPM FF UI */}
+            <div className="bg-[#18353A]/90 border-2 border-[#277561] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-5">
+              <span className="font-cinzel text-sm sm:text-base font-bold tracking-widest uppercase text-amber-200">
+                Calon AI BPM FF UI
+              </span>
+
+              {chosenBpmCandidate?.isKotakKosong ? (
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2.5 bg-[#185343] border-4 border-[#E78F81] shadow-xl relative overflow-hidden flex items-center justify-center">
+                  <div className="w-full h-full rounded-full bg-[#185343] flex items-center justify-center">
+                    <span className="font-cinzel font-bold text-xl sm:text-2xl text-white -rotate-12 tracking-widest text-center leading-tight">
+                      KOTAK <br /> KOSONG
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2.5 bg-[#185343] border-4 border-[#E78F81] shadow-xl relative overflow-hidden flex items-center justify-center">
+                  <div className="w-full h-full rounded-full bg-[#204238] relative overflow-hidden flex items-center justify-center">
+                    <span className="text-4xl">👤</span>
+                    <img
+                      src="/calon_bpm.png"
+                      alt={chosenBpmCandidate?.candidateName || 'Calon BPM'}
+                      className="absolute inset-0 w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="w-full border-t border-white/15 pt-4 flex flex-col gap-1.5 text-left font-lato text-xs sm:text-sm">
+                <div className="flex justify-between gap-2">
+                  <span className="text-stone-400">No. Urut</span>
+                  <span className="font-bold text-white">
+                    {chosenBpmCandidate?.orderNumber}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-stone-400">Nama</span>
+                  <span className="font-bold text-white text-right">
+                    {chosenBpmCandidate?.candidateName}
+                  </span>
+                </div>
+                {!chosenBpmCandidate?.isKotakKosong && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-stone-400">Keterangan</span>
+                    <span className="font-semibold text-emerald-300 text-right">
+                      IKM Aktif FF UI 2024
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Tombol Submit Final */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto">
+            <button
+              onClick={() => setShowCancelModal(true)}
+              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-lato text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition-colors"
+            >
+              Batal Memilih
+            </button>
+            <button
+              onClick={() => setShowConfirmModal(true)}
+              className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-3.5 rounded-2xl shadow-2xl transition-all border border-stone-200 bg-[#FBF8EE] text-slate-800 hover:bg-white hover:scale-105 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
+            >
               <Vote size={22} className="text-[#2D6A75]" />
               <span className="font-baskerville italic text-base sm:text-lg md:text-xl font-bold text-slate-900">
-                Konfirmasi Pilihan
+                Submit Suara
               </span>
             </button>
           </div>

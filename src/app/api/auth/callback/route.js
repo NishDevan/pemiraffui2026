@@ -25,7 +25,7 @@ export async function GET(request) {
       );
     }
 
-    const { npm, name, username } = casResult;
+    const { npm, name, username, rawAttributes } = casResult;
 
     // 2. Validasi DPT di Database: Apakah mahasiswa FF UI terdaftar?
     const voter = await db.orm.public.Dpt.where({ npm: String(npm) }).first();

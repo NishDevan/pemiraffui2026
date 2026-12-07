@@ -8,7 +8,7 @@ export default function HitungCepatPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Fungsi memuat data hasil dari endpoint /api/results
+  // Fungsi memuat data jumlah suara masuk dari endpoint /api/results
   async function fetchResults() {
     try {
       setRefreshing(true);
@@ -28,35 +28,24 @@ export default function HitungCepatPage() {
   useEffect(() => {
     fetchResults();
 
-    // Auto-refresh setiap 20 detik agar angka selalu terkini
+    // Auto-refresh setiap 20 detik agar angka tally selalu terkini
     const interval = setInterval(fetchResults, 20000);
     return () => clearInterval(interval);
   }, []);
 
-  const totalDpt = data?.turnout?.totalDpt || 0;
   const totalVoted = data?.turnout?.totalVoted || 0;
-  const turnoutPercentNum = totalDpt > 0 ? (totalVoted / totalDpt) * 100 : 0;
-  const turnoutString = data?.turnout?.turnoutPercentage || '0.00%';
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-16 py-12 px-4 text-white">
+    <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-12 md:gap-16 py-8 md:py-12 px-4 sm:px-6 text-white overflow-x-hidden">
       {/* 1. HEADER SECTION */}
-      <section className="flex flex-col items-center text-center gap-6 max-w-3xl animate-fadeIn">
-        <h1 className="font-cinzel text-5xl md:text-7xl font-bold tracking-wider text-white drop-shadow-sm">
+      <section className="flex flex-col items-center text-center gap-5 md:gap-6 max-w-3xl animate-fadeIn">
+        <h1 className="font-cinzel text-3xl sm:text-5xl md:text-7xl font-bold tracking-wider text-white drop-shadow-sm">
           HITUNG CEPAT
         </h1>
-        <div className="flex flex-col gap-3 font-lato text-sm md:text-base text-stone-100/90 leading-relaxed font-light text-justify md:text-center">
+        <div className="flex flex-col gap-3 font-lato text-xs sm:text-sm md:text-base text-stone-100/90 leading-relaxed font-light text-justify md:text-center">
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget felis ut lorem
-            ultricies porta sed at leo. Nunc neque dolor, aliquet at dignissim id, vulputate sit
-            amet nibh. Donec sed varius erat, ut pharetra magna. Cras ipsum lectus, venenatis et
-            efficitur id, consectetur id nulla.
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget felis ut lorem
-            ultricies porta sed at leo. Nunc neque dolor, aliquet at dignissim id, vulputate sit
-            amet nibh. Donec sed varius erat, ut pharetra magna. Cras ipsum lectus, venenatis et
-            efficitur id, consectetur id nulla.
+            Pantau jumlah partisipasi pemilih PEMIRA IKM FF UI 2026 secara langsung (*real-time*).
+            Angka di bawah ini menunjukkan total surat suara sah yang telah masuk ke dalam bilik suara.
           </p>
         </div>
 
@@ -71,35 +60,24 @@ export default function HitungCepatPage() {
         </button>
       </section>
 
-      {/* 2. SUARA MASUK & DONUT CHART (1:1 SESUAI FIGMA) */}
-      <section className="flex flex-col items-center text-center gap-8 w-full pb-16 animate-fadeIn">
-        <div className="flex flex-col gap-3 max-w-2xl">
-          <h2 className="font-baskerville italic text-4xl md:text-5xl font-bold text-white drop-shadow-sm">
+      {/* 2. TALLY COUNTER SUARA MASUK */}
+      <section className="flex flex-col items-center text-center gap-6 md:gap-8 w-full pb-16 animate-fadeIn">
+        <div className="flex flex-col gap-2 max-w-2xl">
+          <h2 className="font-baskerville italic text-3xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow-sm">
             Suara Masuk
           </h2>
-          <p className="font-lato text-sm text-stone-100/90 leading-relaxed font-light">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget felis ut lorem
-            ultricies porta sed at leo. Nunc neque dolor, aliquet at dignissim id, vulputate sit
-            amet nibh. Donec sed varius erat, ut pharetra magna. Cras ipsum lectus, venenatis et
-            efficitur id, consectetur id nulla.
-          </p>
         </div>
 
-        {/* DONUT CHART PERSIS MOCKUP FIGMA */}
+        {/* LINGKARAN TALLY COUNTER */}
         <div className="relative flex items-center justify-center p-4">
-          <div
-            className="w-72 h-72 md:w-80 md:h-80 rounded-full flex items-center justify-center shadow-2xl p-6 transition-all duration-700"
-            style={{
-              background: `conic-gradient(#185343 0% ${turnoutPercentNum}%, #84B082 ${turnoutPercentNum}% 100%)`,
-            }}
-          >
-            {/* Bagian Tengah Donut */}
+          <div className="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full bg-[#185343] border-4 border-[#277561] flex items-center justify-center shadow-2xl p-5 sm:p-6 transition-all duration-500">
+            {/* Bagian Tengah Counter */}
             <div className="w-full h-full rounded-full bg-[#49666E] border-4 border-white/20 flex flex-col items-center justify-center shadow-inner p-4 text-center">
-              <span className="font-cinzel text-3xl md:text-4xl font-bold text-white tracking-widest drop-shadow-md">
-                {loading ? '...' : `${totalVoted}/${totalDpt}`}
+              <span className="font-cinzel text-5xl sm:text-6xl md:text-7xl font-bold text-white tracking-wider drop-shadow-md">
+                {loading ? '...' : totalVoted}
               </span>
-              <span className="font-lato text-xs text-stone-200 mt-1 uppercase tracking-wider font-semibold">
-                Partisipasi: {turnoutString}
+              <span className="font-lato text-xs sm:text-sm text-stone-200 mt-2 uppercase tracking-widest font-semibold">
+                Suara Masuk
               </span>
             </div>
           </div>
