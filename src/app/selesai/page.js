@@ -14,13 +14,9 @@ export default function SelesaiPage() {
         Atas Partisipasinya Pada PEMIRA IKM FF UI 2026
       </h2>
 
-      {/* Deskripsi */}
-      <p className="font-lato text-sm md:text-base text-stone-100/90 leading-relaxed font-light max-w-2xl text-justify md:text-center">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eget felis ut lorem ultricies
-        porta sed at leo. Nunc neque dolor, aliquet at dignissim id, vulputate sit amet nibh. Donec
-        sed varius erat, ut pharetra magna. Cras ipsum lectus, venenatis et efficitur id, consectetur
-        id nulla.
-      </p>
+      <h3 className="font-lato italic font-semibold text-stone-200 text-sm sm:text-base md:text-lg lg:text-xl break-words">
+        "Harmoni dalam Demokrasi, Aksi dalam Transformasi"
+      </h3>
 
       {/* Subjudul Hitung Cepat */}
       <div className="flex flex-col items-center gap-6 mt-6">
